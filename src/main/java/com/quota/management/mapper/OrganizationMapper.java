@@ -43,6 +43,7 @@ public interface OrganizationMapper extends BaseMapper<Organization> {
      * @return 分页结果
      */
     @Select("<script>" +
+            "<![CDATA[" +
             "SELECT * FROM organizations WHERE deleted = 0" +
             "<if test='name != null and name != \"\"'>" +
             " AND name LIKE CONCAT('%', #{name}, '%')" +
@@ -51,6 +52,7 @@ public interface OrganizationMapper extends BaseMapper<Organization> {
             " AND status = #{status}" +
             "</if>" +
             " ORDER BY created_time DESC" +
+            "]]>" +
             "</script>")
     IPage<Organization> selectOrganizationPage(Page<Organization> page,
                                             @Param("name") String name,

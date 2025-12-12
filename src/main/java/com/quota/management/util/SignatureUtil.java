@@ -62,7 +62,7 @@ public class SignatureUtil {
 
             // 5. MD5加密并转为大写
             String signData = sb.toString();
-            String signature = DigestUtils.md5DigestAsHex(signData.getBytes()).toUpperCase();
+            String signature = DigestUtils.md5Hex(signData.getBytes()).toUpperCase();
 
             log.debug("签名数据: {}, 签名结果: {}", signData, signature);
             return signature;
@@ -92,7 +92,7 @@ public class SignatureUtil {
     public String generateSignature(String jsonData, String secret) {
         try {
             String signData = jsonData + secret;
-            return DigestUtils.md5DigestAsHex(signData.getBytes()).toUpperCase();
+            return DigestUtils.md5Hex(signData.getBytes()).toUpperCase();
         } catch (Exception e) {
             log.error("生成签名失败: {}", e.getMessage(), e);
             throw new RuntimeException("生成签名失败: " + e.getMessage());

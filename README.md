@@ -1,6 +1,6 @@
 # 单位额度管理系统后端
 
-基于Spring Boot 3.x的单位额度管理系统后端，提供单位管理、余额管理、操作审计和安全API等功能。
+基于Spring Boot 3.x的单位额度管理系统后端，完全根据前端mock数据设计，提供单位管理、余额管理、操作审计和安全API等功能。
 
 ## 技术栈
 
@@ -36,7 +36,21 @@ quota-management-backend/
 
 ## 快速开始
 
-### 1. 数据库初始化
+### 1. 使用Docker部署（推荐）
+
+```bash
+# 克隆项目
+git clone <repository-url>
+cd quota-management-backend
+
+# 一键部署
+chmod +x scripts/deploy.sh
+./scripts/deploy.sh
+```
+
+### 2. 手动部署
+
+#### 2.1 数据库初始化
 
 执行SQL脚本初始化数据库：
 
@@ -44,7 +58,7 @@ quota-management-backend/
 mysql -u root -p < src/main/resources/mapper/init.sql
 ```
 
-### 2. 配置文件
+#### 2.2 配置文件
 
 修改`application.yml`中的数据库连接配置：
 
@@ -56,10 +70,14 @@ spring:
     password: your_password
 ```
 
-### 3. 运行应用
+#### 2.3 运行应用
 
 ```bash
-mvn spring-boot:run
+# 构建项目
+mvn clean package
+
+# 运行应用
+java -jar target/quota-management-1.0.0.jar
 ```
 
 应用将在`http://localhost:8080/api`启动。

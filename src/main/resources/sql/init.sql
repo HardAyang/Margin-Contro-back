@@ -135,7 +135,7 @@ CREATE TABLE nonces (
 -- 插入默认管理员用户
 -- 密码: admin123 (BCrypt加密后的值)
 INSERT INTO users (username, password, real_name, email, status) VALUES
-('admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVEFDa', '系统管理员', 'admin@quota.com', 1);
+('admin', '$2a$10$92IXUNpkjO4G2Lg1W8MOyCQRgZrxCdMO2RYVH5P9aKwM3aE3d', '系统管理员', 'admin@quota.com', 1);
 
 -- 插入示例单位数据
 INSERT INTO organizations (name, org_key, description, balance, total_quota, status, created_by) VALUES

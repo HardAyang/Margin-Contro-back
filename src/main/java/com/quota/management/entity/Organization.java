@@ -81,6 +81,13 @@ public class Organization {
     private Long updatedBy;
 
     /**
+     * 版本号（乐观锁）
+     */
+    @Version
+    @TableField("version")
+    private Integer version;
+
+    /**
      * 逻辑删除标记（0:未删除 1:已删除）
      */
     @TableLogic

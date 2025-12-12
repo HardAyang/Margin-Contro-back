@@ -28,6 +28,7 @@ public interface ApiRequestLogMapper extends BaseMapper<ApiRequestLog> {
      * @return 分页结果
      */
     @Select("<script>" +
+            "<![CDATA[" +
             "SELECT * FROM api_request_logs WHERE 1=1" +
             "<if test='orgKey != null and orgKey != \"\"'>" +
             " AND org_key LIKE CONCAT('%', #{orgKey}, '%')" +
@@ -45,6 +46,7 @@ public interface ApiRequestLogMapper extends BaseMapper<ApiRequestLog> {
             " AND created_time <= #{endTime}" +
             "</if>" +
             " ORDER BY created_time DESC" +
+            "]]>" +
             "</script>")
     IPage<ApiRequestLog> selectApiLogPage(Page<ApiRequestLog> page,
                                         @Param("orgKey") String orgKey,

@@ -28,6 +28,7 @@ public interface BalanceOperationMapper extends BaseMapper<BalanceOperation> {
      * @return 分页结果
      */
     @Select("<script>" +
+            "<![CDATA[" +
             "SELECT * FROM balance_operations WHERE 1=1" +
             "<if test='orgId != null'>" +
             " AND org_id = #{orgId}" +
@@ -45,6 +46,7 @@ public interface BalanceOperationMapper extends BaseMapper<BalanceOperation> {
             " AND created_time <= #{endTime}" +
             "</if>" +
             " ORDER BY created_time DESC" +
+            "]]>" +
             "</script>")
     IPage<BalanceOperation> selectOperationPage(Page<BalanceOperation> page,
                                             @Param("orgId") Long orgId,

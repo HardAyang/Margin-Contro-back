@@ -1,0 +1,230 @@
+### 单位额度管理系统 API 测试脚本
+
+# 设置基础URL
+@baseUrl = http://localhost:8080/api
+@contentType = application/json
+
+### 1. 用户登录
+POST {{baseUrl}}/auth/login
+Content-Type: {{contentType}}
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+> {%
+  client.test("用户登录成功", function() {
+    client.assert(response.status === 200, "状态码应该是200");
+    const json = response.body;
+    client.assert(json.code === 200, "响应码应该是200");
+    client.assert(json.data.token, "应该包含token");
+    client.global.set("token", json.data.token);
+    client.global.set("userId", json.data.userInfo.id);
+  });
+%}
+
+### 2. 获取当前用户信息
+GET {{baseUrl}}/auth/userinfo
+Authorization: Bearer {{token}}
+
+> {%
+  client.test("获取用户信息成功", function() {
+    client.assert(response.status === 200, "状态码应该是200");
+    const json = response.body;
+    client.assert(json.code === 200, "响应码应该是200");
+    client.assert(json.data.username === "admin", "用户名应该是admin");
+  });
+%}
+
+### 3. 获取用户列表
+GET {{baseUrl}}/internal/users?page=1&size=10
+Authorization: Bearer {{token}}
+
+> {%
+  client.test("获取用户列表成功", function() {
+    client.assert(response.status === 200, "状态码应该是200");
+    const json = response.body;
+    client.assert(json.code === 200, "响应码应该是200");
+    client.assert(json.data.records.length > 0, "应该有用户数据");
+  });
+%}
+
+### 4. 创建用户
+POST {{baseUrl}}/internal/users
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "username": "testuser",
+  "password": "123456",
+  "realName": "测试用户",
+  "email": "test@example.com",
+  "phone": "13800138000"
+}
+
+> {%
+  client.test("创建用户成功", function() {
+    client.assert(response.status === 200, "状态码应该是200");
+    const json = response.body;
+    client.assert(json.code === 200, "响应码应该是200");
+    client.assert(json.data.username === "testuser", "用户名应该是testuser");
+  });
+%}
+
+### 5. 获取单位列表
+GET {{baseUrl}}/internal/organizations?page=1&size=10
+Authorization: Bearer {{token}}
+
+> {%
+  client.test("获取单位列表成功", function() {
+    client.assert(response.status === 200, "状态码应该是200");
+    const json = response.body;
+    client.assert(json.code === 200, "响应码应该是200");
+    client.assert(json.data.records.length > 0, "应该有单位数据");
+  });
+%}
+
+### 6. 创建单位
+POST {{baseUrl}}/internal/organizations
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "name": "测试单位",
+  "description": "这是一个测试单位",
+  "initialBalance": 1000,
+  "totalQuota": 2000
+}
+
+> {%
+  client.test("创建单位成功", function() {
+    client.assert(response.status === 200, "状态码应该是200");
+    const json = response.body;
+    client.assert(json.code === 200, "响应码应该是200");
+    client.assert(json.data.orgKey.startsWith("KEY"), "单位Key应该以KEY开头");
+    client.global.set("testOrgKey", json.data.orgKey);
+  });
+%}
+
+### 7. 获取余额操作记录
+GET {{baseUrl}}/internal/balance?page=1&size=10
+Authorization: Bearer {{token}}
+
+> {%
+  client.test("获取余额操作记录成功", function() {
+    client.assert(response.status === 200, "状态码应该是200");
+    const json = response.body;
+    client.assert(json.code === 200, "响应码应该是200");
+  });
+%}
+
+### 8. 增加余额
+POST {{baseUrl}}/internal/balance/increase
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "orgId": 1,
+  "amount": 500,
+  "remark": "充值测试"
+}
+
+> {%
+  client.test("增加余额成功", function() {
+    client.assert(response.status === 200, "状态码应该是200");
+    const json = response.body;
+    client.assert(json.code === 200, "响应码应该是200");
+    client.assert(json.data.operationType === "INCREASE", "操作类型应该是INCREASE");
+  });
+%}
+
+### 9. 减少余额
+POST {{baseUrl}}/internal/balance/decrease
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "orgId": 1,
+  "amount": 100,
+  "remark": "扣费测试"
+}
+
+> {%
+  client.test("减少余额成功", function() {
+    client.assert(response.status === 200, "状态码应该是200");
+    const json = response.body;
+    client.assert(json.code === 200, "响应码应该是200");
+    client.assert(json.data.operationType === "DECREASE", "操作类型应该是DECREASE");
+  });
+%}
+
+### 10. 对外API - 查询余额（需要签名验证）
+### 这个测试需要先用后端工具类生成签名，这里仅作为示例
+
+### 11. 用户登出
+POST {{baseUrl}}/auth/logout
+Authorization: Bearer {{token}}
+
+> {%
+  client.test("用户登出成功", function() {
+    client.assert(response.status === 200, "状态码应该是200");
+    const json = response.body;
+    client.assert(json.code === 200, "响应码应该是200");
+  });
+%}
+
+### 12. 刷新Token
+POST {{baseUrl}}/auth/refresh
+Content-Type: {{contentType}}
+
+refresh_token=your_refresh_token
+
+### 13. 检查用户名是否存在
+GET {{baseUrl}}/internal/users/check-username?username=testuser
+
+> {%
+  client.test("检查用户名成功", function() {
+    client.assert(response.status === 200, "状态码应该是200");
+  });
+%}
+
+### 14. 检查单位名称是否存在
+GET {{baseUrl}}/internal/organizations/check-name?name=测试单位
+
+> {%
+  client.test("检查单位名称成功", function() {
+    client.assert(response.status === 200, "状态码应该是200");
+  });
+%}
+
+### 15. 获取单位余额
+GET {{baseUrl}}/internal/balance/organization/1
+Authorization: Bearer {{token}}
+
+> {%
+  client.test("获取单位余额成功", function() {
+    client.assert(response.status === 200, "状态码应该是200");
+    const json = response.body;
+    client.assert(json.code === 200, "响应码应该是200");
+    client.assert(json.data.balance !== undefined, "应该有余额数据");
+  });
+%}
+
+### 16. 修改密码
+PUT {{baseUrl}}/auth/password
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "oldPassword": "admin123",
+  "newPassword": "newpassword123"
+}
+
+### 17. 更新用户状态
+PUT {{baseUrl}}/internal/users/1/status?status=0
+Authorization: Bearer {{token}}
+
+### 18. 更新单位状态
+PUT {{baseUrl}}/internal/organizations/1/status?status=0
+Authorization: Bearer {{token}}

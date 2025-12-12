@@ -28,6 +28,7 @@ public interface OperationLogMapper extends BaseMapper<OperationLog> {
      * @return 分页结果
      */
     @Select("<script>" +
+            "<![CDATA[" +
             "SELECT * FROM operation_logs WHERE 1=1" +
             "<if test='module != null and module != \"\"'>" +
             " AND module LIKE CONCAT('%', #{module}, '%')" +
@@ -45,6 +46,7 @@ public interface OperationLogMapper extends BaseMapper<OperationLog> {
             " AND created_time <= #{endTime}" +
             "</if>" +
             " ORDER BY created_time DESC" +
+            "]]>" +
             "</script>")
     IPage<OperationLog> selectLogPage(Page<OperationLog> page,
                                     @Param("module") String module,
