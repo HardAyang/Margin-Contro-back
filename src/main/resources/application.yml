@@ -1,0 +1,84 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  tomcat:
+    max-threads: 200
+    min-spare-threads: 10
+
+spring:
+  application:
+    name: quota-management
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/quota_management?useUnicode=true&characterEncoding=utf8&useSSL=true&serverTimezone=Asia/Shanghai
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:1234}
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+
+# MyBatis Plus配置
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    call-setters-on-nulls: true
+    jdbc-type-for-null: 'null'
+  global-config:
+    db-config:
+      id-type: AUTO
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+    banner: false
+  mapper-locations: classpath:mapper/*.xml
+
+# JWT配置
+jwt:
+  secret: QUOTA_MANAGEMENT_JWT_SECRET_KEY_2024_64BYTE_LENGTH_MINIMUM
+  expiration: 604800000  # 7天
+  refresh-expiration: 1209600000  # 14天
+
+# API安全配置
+api:
+  security:
+    # AES加密密钥
+    aes-secret: QUOTA_AES_SECRET_32BYTE
+    aes-iv: QUOTA_AES_IV_16BYTE
+    # 签名密钥
+    sign-secret: QUOTA_SIGN_SECRET_KEY
+    # 时间戳有效期（毫秒）
+    timestamp-validity: 300000  # 5分钟
+    # nonce有效期（分钟）
+    nonce-validity: 5
+    # 请求频率限制
+    rate-limit:
+      enabled: true
+      requests-per-minute: 100
+
+# SpringDoc配置
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
+# 日志配置
+logging:
+  level:
+    com.quota.management: DEBUG
+    org.springframework.security: DEBUG
+  file:
+    name: logs/quota-management.log
+  pattern:
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
