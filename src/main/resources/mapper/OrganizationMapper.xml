@@ -27,10 +27,10 @@
         ORDER BY created_time DESC
     </select>
 
-    <!-- 乐观锁更新余额 -->
+    <!-- 更新余额 -->
     <update id="updateBalanceWithVersion">
-        UPDATE organizations SET balance = #{balance}, version = version + 1, 
-        updated_time = NOW() WHERE id = #{id} AND version = #{version} AND deleted = 0
+        UPDATE organizations SET balance = #{balance}, 
+        updated_time = NOW() WHERE id = #{id} AND deleted = 0
     </update>
 
     <!-- 检查单位是否有关联操作记录 -->

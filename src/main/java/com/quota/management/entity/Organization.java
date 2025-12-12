@@ -81,9 +81,8 @@ public class Organization {
     private Long updatedBy;
 
     /**
-     * 版本号（乐观锁）
+     * 版本号
      */
-    @Version
     @TableField("version")
     private Integer version;
 

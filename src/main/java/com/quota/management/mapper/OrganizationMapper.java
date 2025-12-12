@@ -43,16 +43,14 @@ public interface OrganizationMapper extends BaseMapper<Organization> {
                                             @Param("status") Integer status);
 
     /**
-     * 乐观锁更新余额
+     * 更新余额
      *
      * @param id 单位ID
      * @param balance 新余额
-     * @param version 版本号
      * @return 更新结果
      */
     int updateBalanceWithVersion(@Param("id") Long id,
-                               @Param("balance") Integer balance,
-                               @Param("version") Integer version);
+                               @Param("balance") Integer balance);
 
     /**
      * 检查单位是否有关联操作记录
