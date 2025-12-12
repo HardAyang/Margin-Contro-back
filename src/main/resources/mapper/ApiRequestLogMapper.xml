@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.quota.management.mapper.ApiRequestLogMapper">
+
+    <!-- 查询API请求记录列表（分页） -->
+    <select id="selectApiLogPage" resultType="com.quota.management.entity.ApiRequestLog">
+        SELECT * FROM api_request_logs
+        <where>
+            <if test="orgKey != null and orgKey != ''">
+                AND org_key LIKE CONCAT('%', #{orgKey}, '%')
+            </if>
+            <if test="apiPath != null and apiPath != ''">
+                AND api_path LIKE CONCAT('%', #{apiPath}, '%')
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+            <if test="startTime != null">
+                AND created_time >= #{startTime}
+            </if>
+            <if test="endTime != null">
+                AND created_time &lt;= #{endTime}
+            </if>
+        </where>
+        ORDER BY created_time DESC
+    </select>
+
+</mapper>

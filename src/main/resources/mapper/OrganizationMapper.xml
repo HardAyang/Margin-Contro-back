@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.quota.management.mapper.OrganizationMapper">
+
+    <!-- 根据单位Key查询单位 -->
+    <select id="findByOrgKey" resultType="com.quota.management.entity.Organization">
+        SELECT * FROM organizations WHERE org_key = #{orgKey} AND deleted = 0
+    </select>
+
+    <!-- 检查单位Key是否存在 -->
+    <select id="checkOrgKeyExists" resultType="int">
+        SELECT COUNT(1) FROM organizations WHERE org_key = #{orgKey} AND id != #{excludeId} AND deleted = 0
+    </select>
+
+    <!-- 查询单位列表（分页） -->
+    <select id="selectOrganizationPage" resultType="com.quota.management.entity.Organization">
+        SELECT * FROM organizations 
+        <where>
+            deleted = 0
+            <if test="name != null and name != ''">
+                AND name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+        </where>
+        ORDER BY created_time DESC
+    </select>
+
+    <!-- 乐观锁更新余额 -->
+    <update id="updateBalanceWithVersion">
+        UPDATE organizations SET balance = #{balance}, version = version + 1, 
+        updated_time = NOW() WHERE id = #{id} AND version = #{version} AND deleted = 0
+    </update>
+
+    <!-- 检查单位是否有关联操作记录 -->
+    <select id="countBalanceOperations" resultType="int">
+        SELECT COUNT(1) FROM balance_operations WHERE org_id = #{orgId}
+    </select>
+
+</mapper>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.quota.management.mapper.BalanceOperationMapper">
+
+    <!-- 查询操作记录列表（分页） -->
+    <select id="selectOperationPage" resultType="com.quota.management.entity.BalanceOperation">
+        SELECT * FROM balance_operations
+        <where>
+            <if test="orgId != null">
+                AND org_id = #{orgId}
+            </if>
+            <if test="orgKey != null and orgKey != ''">
+                AND org_key LIKE CONCAT('%', #{orgKey}, '%')
+            </if>
+            <if test="operationType != null and operationType != ''">
+                AND operation_type = #{operationType}
+            </if>
+            <if test="startTime != null">
+                AND created_time >= #{startTime}
+            </if>
+            <if test="endTime != null">
+                AND created_time &lt;= #{endTime}
+            </if>
+        </where>
+        ORDER BY created_time DESC
+    </select>
+
+    <!-- 根据单位ID统计操作次数 -->
+    <select id="countByOrgId" resultType="int">
+        SELECT COUNT(1) FROM balance_operations WHERE org_id = #{orgId}
+    </select>
+
+</mapper>

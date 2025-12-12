@@ -6,7 +6,6 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.quota.management.entity.ApiRequestLog;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
-import org.apache.ibatis.annotations.Select;
 
 import java.time.LocalDateTime;
 
@@ -27,27 +26,6 @@ public interface ApiRequestLogMapper extends BaseMapper<ApiRequestLog> {
      * @param endTime 结束时间
      * @return 分页结果
      */
-    @Select("<script>" +
-            "<![CDATA[" +
-            "SELECT * FROM api_request_logs WHERE 1=1" +
-            "<if test='orgKey != null and orgKey != \"\"'>" +
-            " AND org_key LIKE CONCAT('%', #{orgKey}, '%')" +
-            "</if>" +
-            "<if test='apiPath != null and apiPath != \"\"'>" +
-            " AND api_path LIKE CONCAT('%', #{apiPath}, '%')" +
-            "</if>" +
-            "<if test='status != null'>" +
-            " AND status = #{status}" +
-            "</if>" +
-            "<if test='startTime != null'>" +
-            " AND created_time >= #{startTime}" +
-            "</if>" +
-            "<if test='endTime != null'>" +
-            " AND created_time <= #{endTime}" +
-            "</if>" +
-            " ORDER BY created_time DESC" +
-            "]]>" +
-            "</script>")
     IPage<ApiRequestLog> selectApiLogPage(Page<ApiRequestLog> page,
                                         @Param("orgKey") String orgKey,
                                         @Param("apiPath") String apiPath,
