@@ -91,7 +91,7 @@ public class ApiController {
             // 5. 构造响应数据
             Map<String, Object> result = new HashMap<>();
             result.put("orgKey", organization.getOrgKey());
-            result.put("balance", organization.getBalance());
+            result.put("balance", organization.getTotalQuota());//返回总额度
             result.put("timestamp", System.currentTimeMillis());
 
             String resultJson = objectMapper.writeValueAsString(result);
