@@ -195,7 +195,7 @@ public class ApiController {
             params.put("orgKey", request.getOrgKey());
             params.put("timestamp", request.getTimestamp().toString());
             params.put("nonce", request.getNonce());
-            params.put("signature", request.getSignature());
+                    // ❌ 移除这行：params.put("signature", request.getSignature());
 
             String expectedSignature = signatureUtil.generateSignature(params, signSecret);
             return expectedSignature.equals(request.getSignature());
@@ -215,7 +215,7 @@ public class ApiController {
             params.put("usage", request.getUsage().toString());
             params.put("timestamp", request.getTimestamp().toString());
             params.put("nonce", request.getNonce());
-            params.put("signature", request.getSignature());
+            // ❌ 移除这行：params.put("signature", request.getSignature());
 
             String expectedSignature = signatureUtil.generateSignature(params, signSecret);
             return expectedSignature.equals(request.getSignature());
