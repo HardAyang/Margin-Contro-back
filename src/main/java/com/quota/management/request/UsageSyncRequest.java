@@ -15,7 +15,7 @@ public class UsageSyncRequest {
     private String orgKey;
 
     /**
-     * 使用量
+     * 全部使用量
      */
     private Integer usage;
 

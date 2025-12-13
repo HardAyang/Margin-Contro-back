@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: 8081
   servlet:
     context-path: /api
   tomcat:
@@ -54,10 +54,10 @@ jwt:
 api:
   security:
     # AES加密密钥
-    aes-secret: QUOTA_AES_SECRET_32BYTE
-    aes-iv: QUOTA_AES_IV_16BYTE
+    aes-secret: 603deb1015ca71be2b73aef0857d77811f352c073b6108d72d9810a30914dff4
+    aes-iv: 000102030405060708090a0b0c0d0e0f
     # 签名密钥
-    sign-secret: QUOTA_SIGN_SECRET_KEY
+    sign-secret: Gu5t9xGARNpq86cd98joQYCN3EXAMPLE
     # 时间戳有效期（毫秒）
     timestamp-validity: 300000  # 5分钟
     # nonce有效期（分钟）

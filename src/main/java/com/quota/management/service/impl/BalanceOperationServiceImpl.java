@@ -158,13 +158,13 @@ public class BalanceOperationServiceImpl extends ServiceImpl<BalanceOperationMap
         }
 
         // 检查余额是否充足
-        if (organization.getBalance() < usage) {
-            throw new BusinessException("余额不足，当前余额：" + organization.getBalance() + "，需要扣除：" + usage);
-        }
+        // if (organization.getBalance() < usage) {
+        //     throw new BusinessException("余额不足，当前余额：" + organization.getBalance() + "，需要扣除：" + usage);
+        // }
 
         int oldBalance = organization.getBalance();
-        int newBalance = oldBalance - usage;
-
+        int newBalance = organization.getTotalQuota() - usage;
+        
         // 更新单位余额
         organization.setBalance(newBalance);
         organizationService.updateById(organization);
@@ -177,7 +177,7 @@ public class BalanceOperationServiceImpl extends ServiceImpl<BalanceOperationMap
         operation.setAmount(usage);
         operation.setBalanceBefore(oldBalance);
         operation.setBalanceAfter(newBalance);
-        operation.setRemark("API调用自动扣费");
+        operation.setRemark("同步余额");
         operation.setOperatorId(-1L); // 系统操作
         operation.setOperatorName("SYSTEM");
 
