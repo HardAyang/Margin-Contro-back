@@ -18,6 +18,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
+import com.quota.management.util.EnhancedBeanUtils;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -104,7 +105,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         }
 
         User user = new User();
-        BeanUtils.copyProperties(request, user);
+        EnhancedBeanUtils.copyPropertiesIgnoreNull(request, user);
 
         // 加密密码
         user.setPassword(passwordEncoder.encode(request.getPassword()));
@@ -126,7 +127,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
             throw new BusinessException("用户不存在");
         }
 
-        BeanUtils.copyProperties(request, user);
+        EnhancedBeanUtils.copyPropertiesIgnoreNull(request, user);
         user.setUpdatedBy(currentUserId);
 
         updateById(user);
@@ -208,7 +209,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         }
 
         UserVO userVO = new UserVO();
-        BeanUtils.copyProperties(user, userVO);
+        EnhancedBeanUtils.copyPropertiesIgnoreNull(user, userVO);
 
         // 设置状态描述
         userVO.setStatusDesc(user.getStatus() == 1 ? "启用" : "禁用");

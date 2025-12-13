@@ -19,6 +19,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
+import com.quota.management.util.EnhancedBeanUtils;
 
 
 
@@ -60,7 +61,7 @@ public class OrganizationServiceImpl extends ServiceImpl<OrganizationMapper, Org
         }
 
         Organization organization = new Organization();
-        BeanUtils.copyProperties(request, organization);
+        EnhancedBeanUtils.copyPropertiesIgnoreNull(request, organization);
 
         // 生成唯一Key
         String orgKey;
@@ -99,7 +100,7 @@ public class OrganizationServiceImpl extends ServiceImpl<OrganizationMapper, Org
             throw new BusinessException("单位不存在");
         }
 
-        BeanUtils.copyProperties(request, organization);
+        EnhancedBeanUtils.copyPropertiesIgnoreNull(request, organization);
         organization.setUpdatedBy(currentUserId);
 
         updateById(organization);
@@ -184,7 +185,7 @@ public class OrganizationServiceImpl extends ServiceImpl<OrganizationMapper, Org
         }
 
         OrganizationVO organizationVO = new OrganizationVO();
-        BeanUtils.copyProperties(organization, organizationVO);
+        EnhancedBeanUtils.copyPropertiesIgnoreNull(organization, organizationVO);
 
         // 设置状态描述
         organizationVO.setStatusDesc(organization.getStatus() == 1 ? "启用" : "禁用");

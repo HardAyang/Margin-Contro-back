@@ -12,6 +12,7 @@ import com.quota.management.mapper.BalanceOperationMapper;
 import com.quota.management.service.BalanceOperationService;
 import com.quota.management.service.OrganizationService;
 import com.quota.management.service.UserService;
+import com.quota.management.util.EnhancedBeanUtils;
 import com.quota.management.vo.BalanceOperationVO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -236,7 +237,7 @@ public class BalanceOperationServiceImpl extends ServiceImpl<BalanceOperationMap
         }
 
         BalanceOperationVO operationVO = new BalanceOperationVO();
-        BeanUtils.copyProperties(operation, operationVO);
+        EnhancedBeanUtils.copyPropertiesIgnoreNull(operation, operationVO);
 
         // 设置操作类型描述
         operationVO.setOperationTypeDesc("INCREASE".equals(operation.getOperationType()) ? "增加" : "减少");

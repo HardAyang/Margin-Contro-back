@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.quota.management.entity.OperationLog;
 import com.quota.management.mapper.OperationLogMapper;
 import com.quota.management.service.OperationLogService;
+import com.quota.management.util.EnhancedBeanUtils;
 import com.quota.management.vo.OperationLogVO;
 import lombok.extern.slf4j.Slf4j;
 
@@ -38,7 +39,7 @@ public class OperationLogServiceImpl extends ServiceImpl<OperationLogMapper, Ope
         }
 
         OperationLogVO logVO = new OperationLogVO();
-        BeanUtils.copyProperties(log, logVO);
+        EnhancedBeanUtils.copyPropertiesIgnoreNull(log, logVO);
 
         // 设置状态描述
         logVO.setStatusDesc(log.getStatus() == 1 ? "成功" : "失败");
